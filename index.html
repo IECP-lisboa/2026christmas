@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6eee2">
+  <meta name="description" content="圣诞晚会邀请：活动地点、交通方式与晚会节目单。">
+  <title>圣诞晚会｜Christmas Celebration</title>
+  <style>
+    :root{--ink:#574332;--muted:#806f5e;--red:#a84e40;--green:#71816c;--gold:#c28a3d;--paper:#fffaf1;--line:#ead7b8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:20px}
+    body{margin:0;color:var(--ink);font-family:ui-serif,"Songti SC","Noto Serif SC",Georgia,serif;background:#e8e2d9 url('assets/christmas-watercolor.png') center top/100% auto no-repeat fixed;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,250,241,.12),rgba(255,250,241,.42) 48%,rgba(255,250,241,.2));pointer-events:none;z-index:-1}
+    a{color:inherit}
+    .page{width:min(100% - 32px,780px);margin:0 auto;padding:clamp(34px,8vh,86px) 0 56px}
+    .hero{text-align:center;padding:clamp(90px,22vh,230px) 14px 28px}
+    .eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8b745a}
+    h1{font-size:clamp(32px,8vw,54px);font-weight:500;letter-spacing:.12em;margin:10px 0 8px;color:#86513c;text-shadow:0 2px 18px #fff8}
+    .subtitle{font-size:14px;letter-spacing:.12em;color:#766653;margin:0 auto 30px}
+    .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:0 auto}
+    .action{display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:14px 12px;border:1px solid #d5ad70;border-radius:17px;background:rgba(255,250,241,.88);box-shadow:0 7px 22px #59432a18;text-decoration:none;font-size:clamp(15px,3.8vw,19px);transition:transform .2s,box-shadow .2s}
+    .action:hover{transform:translateY(-2px);box-shadow:0 10px 26px #59432a24}
+    .action.primary{color:#fffaf1;background:#a84e40;border-color:#a84e40}
+    .action.secondary{color:#fffaf1;background:#71816c;border-color:#71816c}
+    .symbol{font-family:system-ui,sans-serif;font-size:20px}
+    .section{margin:28px auto 0;padding:clamp(20px,5vw,34px);border:1px solid #ead8bb;border-radius:25px;background:rgba(255,250,241,.91);box-shadow:0 12px 35px #49351e14;backdrop-filter:blur(8px)}
+    .section-head{display:flex;align-items:center;gap:12px;margin:0 0 23px}
+    .section-head .icon{font-size:22px;color:#a66d2e}
+    h2{font-size:23px;font-weight:500;letter-spacing:.08em;margin:0}
+    .section-note{font:13px/1.7 system-ui,sans-serif;color:var(--muted);margin:-12px 0 22px}
+    .travel-grid{display:grid;gap:22px}
+    .travel-block{padding-bottom:20px;border-bottom:1px solid var(--line)}
+    .travel-block:last-child{padding-bottom:0;border-bottom:0}
+    h3{font-size:18px;font-weight:500;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+    .station{display:inline-flex;align-items:center;gap:10px;padding:12px 15px;border-radius:13px;background:#f3eadb;text-decoration:none;font:500 15px system-ui,sans-serif}
+    .station small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+    .map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .map-link{display:flex;min-height:92px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 6px;border:1px solid #e6cda7;border-radius:15px;background:#fffaf2;text-decoration:none;text-align:center;font:14px system-ui,sans-serif;transition:background .2s,transform .2s}
+    .map-link:hover{background:#f8eedf;transform:translateY(-2px)}
+    .map-icon{font-size:25px}
+    .hint{font:12px/1.7 system-ui,sans-serif;color:var(--muted);margin:12px 0 0}
+    .contact{display:flex;align-items:center;gap:12px;font:15px system-ui,sans-serif}
+    .contact a{text-decoration:none;border-bottom:1px dashed #c99d67;padding-bottom:2px}
+    .program-wrap{overflow-x:auto;border-radius:14px;border:1px solid #e7d5b9}
+    table{width:100%;border-collapse:collapse;min-width:260px;background:#fffdf8}
+    th,td{padding:13px 15px;text-align:left;border-bottom:1px solid #eee2d0;font-size:14px}
+    th{font-weight:500;color:#87583b;background:#f3eadb}
+    tr:last-child td{border-bottom:0}
+    td:first-child{width:30%;color:#9a6b3d;font-variant-numeric:tabular-nums}
+    .footer{text-align:center;color:#8a7865;font:12px/1.8 system-ui,sans-serif;letter-spacing:.08em;padding:26px 8px 0}
+    .backtop{display:block;text-align:center;margin:20px auto 0;font:13px system-ui,sans-serif;color:#866443;text-decoration:none}
+    @media(min-width:650px){.travel-grid{grid-template-columns:1fr 1fr;gap:26px}.travel-block{border-bottom:0;border-right:1px solid var(--line);padding:0 24px 0 0}.travel-block:last-child{border-right:0;padding:0 0 0 4px}}
+    @media(max-width:420px){.page{width:min(100% - 22px,780px);padding-top:18px}.hero{padding-top:clamp(80px,18vh,150px)}.actions{gap:9px}.action{min-height:62px;border-radius:14px}.section{padding:20px 16px;border-radius:20px}.map-grid{gap:7px}.map-link{font-size:12px;min-height:86px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="page" id="top">
+    <header class="hero">
+      <div class="eyebrow">A Season of Hope · Christmas</div>
+      <h1>圣诞晚会</h1>
+      <p class="subtitle">愿平安与盼望，照亮这个冬天</p>
+      <nav class="actions" aria-label="网站主菜单">
+        <a class="action primary" href="#venue"><span class="symbol">⌖</span>前往场地</a>
+        <a class="action secondary" href="#program"><span class="symbol">♫</span>查看晚会节目单</a>
+      </nav>
+    </header>
+
+    <section class="section" id="venue">
+      <div class="section-head"><span class="icon">✧</span><h2>前往场地</h2></div>
+      <p class="section-note">选择适合你的交通方式，期待与你相见。</p>
+      <div class="travel-grid">
+        <div class="travel-block">
+          <h3><span aria-hidden="true">🚇</span>地铁前往</h3>
+          <a class="station" href="https://www.google.com/maps/search/?api=1&query=Ameixoeira+Metro+Station+Lisbon" target="_blank" rel="noopener">
+            <span aria-hidden="true">📍</span><span>Ameixoeira<small>点击查看地铁站位置</small></span>
+          </a>
+          <p class="hint">下车后步行路线及出口信息，待确认晚会场地后补充。</p>
+        </div>
+        <div class="travel-block">
+          <h3><span aria-hidden="true">🚗</span>开车前往</h3>
+          <div class="map-grid">
+            <a class="map-link" data-map="apple" href="#venue"><span class="map-icon">🗺️</span>苹果地图</a>
+            <a class="map-link" data-map="google" href="#venue"><span class="map-icon">📍</span>Google 地图</a>
+            <a class="map-link" data-map="waze" href="#venue"><span class="map-icon">🚙</span>Waze 地图</a>
+          </div>
+          <p class="hint" id="map-hint">请先在网站配置中填写晚会的完整地址，地图按钮就会自动启用。</p>
+        </div>
+      </div>
+      <div class="travel-block" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)">
+        <h3><span aria-hidden="true">☎</span>联系方式</h3>
+        <p class="contact"><span aria-hidden="true">✉</span><span id="contact-text">联系方式待补充</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="program">
+      <div class="section-head"><span class="icon">✧</span><h2>晚会节目单</h2></div>
+      <p class="section-note">让我们一起期待当晚的每一个精彩时刻。</p>
+      <div class="program-wrap">
+        <table>
+          <thead><tr><th scope="col">序号 / 时间</th><th scope="col">节目内容</th></tr></thead>
+          <tbody id="program-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <a class="backtop" href="#top">↑ 返回首页</a>
+    <footer class="footer">MERRY CHRISTMAS · PEACE & HOPE</footer>
+  </main>
+  <script>
+    // ===== 网站配置：把下面的示例内容替换成真实信息 =====
+    const SITE_CONFIG = {
+      venueAddress: "", // 例如：Rua ... , Lisboa, Portugal
+      contactPhone: "", // 例如：+351 9xx xxx xxx
+      contactEmail: "", // 可选：name@example.com
+      program: ["待定","待定","待定","待定","待定","待定","待定","待定","待定","待定"]
+    };
+
+    const rows = document.getElementById('program-rows');
+    SITE_CONFIG.program.slice(0, 10).forEach((item, index) => {
+      const tr = document.createElement('tr');
+      const number = document.createElement('td');
+      const content = document.createElement('td');
+      number.textContent = String(index + 1).padStart(2, '0');
+      content.textContent = item || '待定';
+      tr.append(number, content);
+      rows.appendChild(tr);
+    });
+
+    const contact = document.getElementById('contact-text');
+    if (SITE_CONFIG.contactPhone || SITE_CONFIG.contactEmail) {
+      contact.replaceChildren();
+      if (SITE_CONFIG.contactPhone) {
+        const phone = document.createElement('a');
+        phone.href = 'tel:' + SITE_CONFIG.contactPhone.replace(/[^+\d]/g, '');
+        phone.textContent = SITE_CONFIG.contactPhone;
+        contact.append(phone);
+      }
+      if (SITE_CONFIG.contactPhone && SITE_CONFIG.contactEmail) contact.append(' · ');
+      if (SITE_CONFIG.contactEmail) {
+        const email = document.createElement('a');
+        email.href = 'mailto:' + SITE_CONFIG.contactEmail;
+        email.textContent = SITE_CONFIG.contactEmail;
+        contact.append(email);
+      }
+    }
+
+    const address = SITE_CONFIG.venueAddress.trim();
+    const hint = document.getElementById('map-hint');
+    document.querySelectorAll('[data-map]').forEach(link => {
+      if (!address) {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          hint.textContent = '地图导航尚未启用：请在 index.html 的 SITE_CONFIG.venueAddress 填写晚会完整地址。';
+          hint.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        return;
+      }
+      const encoded = encodeURIComponent(address);
+      const urls = {
+        apple: `https://maps.apple.com/?daddr=${encoded}`,
+        google: `https://www.google.com/maps/dir/?api=1&destination=${encoded}`,
+        waze: `https://waze.com/ul?q=${encoded}&navigate=yes`
+      };
+      link.href = urls[link.dataset.map];
+      link.target = '_blank';
+      link.rel = 'noopener';
+    });
+    if (address) hint.textContent = '选择地图应用，即可开始导航。';
+  </script>
+</body>
+</html>
