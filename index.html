@@ -76,12 +76,12 @@
     th{font-weight:500;color:#87583b;background:#f3eadb}
     tr:last-child td{border-bottom:0}
     td:first-child{width:56px;color:#9a6b3d;font-variant-numeric:tabular-nums}
-    .prog-type{display:inline-block;font:500 12px/1.4 system-ui,sans-serif;color:#7d5a3a;background:#f3eadb;border-radius:6px;padding:2px 7px;margin:0 8px 4px 0}
-    .prog-song{display:inline;font-size:15px;color:var(--ink)}
+    .prog-title{font-size:15px}
+    .prog-center{text-align:center!important;font-size:15px;letter-spacing:.3em;color:#a84e40;background:#fbf3e6}
     .prog-people{width:30%;color:#806f5e;font:13px/1.5 system-ui,sans-serif}
     td{vertical-align:top}
     th{white-space:nowrap}
-    @media(max-width:560px){.prog-song{display:block}.prog-type{margin-bottom:5px}th,td{padding:12px 10px}td:first-child{width:44px}}
+    @media(max-width:560px){th,td{padding:12px 10px}td:first-child{width:44px}}
     .footer{text-align:center;color:#8a7865;font:12px/1.8 system-ui,sans-serif;letter-spacing:.08em;padding:26px 8px 0}
     .backtop{display:block;text-align:center;margin:20px auto 0;font:13px system-ui,sans-serif;color:#866443;text-decoration:none}
     @media(min-width:650px){.travel-grid{grid-template-columns:1fr 1fr;gap:26px}.travel-block{border-bottom:0;border-right:1px solid var(--line);padding:0 24px 0 0}.travel-block:last-child{border-right:0;padding:0 0 0 4px}}
@@ -178,23 +178,22 @@
       contactPhone: "", // 例如：+351 9xx xxx xxx
       contactEmail: "", // 可选：name@example.com
       program: [
-        // [类型, 诗歌/节目名称, 人员]  —— 诗歌名称留空就只显示类型
-        ["献诗",       "《圣诞之歌》",                     "诗班"],
-        ["诗歌敬拜",   "《普世欢腾歌》+《一同齐声宣扬》",  "敬拜团"],
-        ["默剧+舞蹈",  "《耶和华是我牧者》",               "小班"],
-        ["献诗",       "《合而为一》",                     "弟兄团契"],
-        ["少女舞蹈",   "《That's Who I Praise》",          "大班"],
-        ["抽奖 1",     "",                                 "丁昊夫妇"],
-        ["舞蹈",       "《好喜欢与你在一起》",             "姐妹团契"],
-        ["魔术",       "",                                 "Zack"],
-        ["舞台剧",     "",                                 "青年团契"],
-        ["献诗",       "《平安》",                         "主持人 + 梅梅"],
-        ["证道",       "",                                 "罗牧师"],
-        ["回应诗歌",   "",                                 "敬拜团"],
-        ["音乐演奏",   "《祢是我的平安》",                 "学生团契"],
-        ["舞蹈",       "《Revolution》",                   "青年团契-男生"],
-        ["抽奖 2",     "",                                 "丁昊夫妇"],
-        ["闭幕",       "《一同齐声宣扬》",                 "敬拜团"]
+        // [节目（诗歌）, 人员]  —— 只写一项（如 ["抽奖"]）时，会横跨两栏居中显示
+        ["《圣诞之歌》",                     "诗班"],
+        ["《普世欢腾歌》 《一同齐声宣扬》",  "敬拜团"],
+        ["《耶和华是我牧者》",               "小班默剧"],
+        ["《合而为一》",                     "弟兄献诗"],
+        ["《That's Who I Praise》",          "少女舞蹈"],
+        ["抽奖"],
+        ["《好喜欢与你在一起》",             "姐妹舞蹈"],
+        ["魔术",                             "Zack"],
+        ["舞台剧",                           "青年团契"],
+        ["献诗",                             "青年献唱"],
+        ["证道",                             "牧师"],
+        ["《祢是我的平安》",                 "学生团契"],
+        ["《Revolution》",                   "青年舞蹈"],
+        ["抽奖 2"],
+        ["《一同齐声宣扬》",                 "闭幕式"]
       ]
     };
 
@@ -248,25 +247,26 @@
     }
 
     const rows = document.getElementById('program-rows');
-    SITE_CONFIG.program.forEach(([type, song, people], index) => {
+    SITE_CONFIG.program.forEach((item, index) => {
+      const [title, people] = item;
       const tr = document.createElement('tr');
       const number = document.createElement('td');
-      const content = document.createElement('td');
-      const who = document.createElement('td');
       number.textContent = String(index + 1).padStart(2, '0');
-      const t = document.createElement('span');
-      t.className = 'prog-type';
-      t.textContent = type || '待定';
-      content.append(t);
-      if (song) {
-        const sg = document.createElement('span');
-        sg.className = 'prog-song';
-        sg.textContent = song;
-        content.append(sg);
+      tr.append(number);
+      const content = document.createElement('td');
+      content.textContent = title || '待定';
+      if (item.length < 2) {
+        // 只有一项（例如抽奖）：横跨两栏并居中
+        content.colSpan = 2;
+        content.className = 'prog-center';
+        tr.append(content);
+      } else {
+        content.className = 'prog-title';
+        const who = document.createElement('td');
+        who.className = 'prog-people';
+        who.textContent = people || '';
+        tr.append(content, who);
       }
-      who.className = 'prog-people';
-      who.textContent = people || '';
-      tr.append(number, content, who);
       rows.appendChild(tr);
     });
 
