@@ -14,8 +14,8 @@
     .logo{display:block;object-fit:contain}
     .logo-slot{display:block;width:100%;height:100%}
     .logo-placeholder{display:flex;align-items:center;justify-content:center;border:1.5px dashed #c99d67;border-radius:50%;background:rgba(255,250,241,.75);color:#a07a50;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-align:center}
-    .hero-banner{width:min(100%,660px);aspect-ratio:1600/290;margin:0 auto 22px;padding:10px 14px;background:rgba(255,255,255,.78);border-radius:16px;box-shadow:0 6px 20px #59432a12}
-    .hero-banner .logo-placeholder{border-radius:12px}
+    .site-banner{width:min(100%,900px);aspect-ratio:1600/253;margin:0 auto}
+    .site-banner .logo-placeholder{border-radius:0}
     /* ===== 滚动后固定在顶部的横栏 ===== */
     .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,250,241,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e6cda7;box-shadow:0 6px 20px #59432a14;transform:translateY(-110%);transition:transform .3s ease;visibility:hidden}
     .topbar.show{transform:none;visibility:visible}
@@ -56,7 +56,11 @@
     .map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     .map-link{display:flex;min-height:92px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 6px;border:1px solid #e6cda7;border-radius:15px;background:#fffaf2;text-decoration:none;text-align:center;font:14px system-ui,sans-serif;transition:background .2s,transform .2s}
     .map-link:hover{background:#f8eedf;transform:translateY(-2px)}
-    .map-icon{font-size:25px}
+    .map-icon{width:34px;height:34px;object-fit:contain;border-radius:8px}
+    .address-card{padding:16px 18px;margin:0 0 24px;border-radius:16px;background:#f6eddd;border:1px solid #e6cda7}
+    .address-text{font:500 16px/1.6 system-ui,sans-serif;margin:-4px 0 14px;user-select:all}
+    .travel-text{font:14px/1.75 system-ui,sans-serif;margin:0 0 8px}
+    .travel-text b{font-weight:600;color:#86513c}
     .map-group+.map-group{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
     .map-title{font-size:15px;font-weight:500;margin:0 0 10px;color:#86513c}
     .parking-note{display:flex;gap:7px;align-items:flex-start;font:12px/1.7 system-ui,sans-serif;color:#8a5a3a;background:#f8eddc;border-left:3px solid var(--gold);border-radius:8px;padding:8px 11px;margin:0 0 11px}
@@ -77,6 +81,8 @@
   </style>
 </head>
 <body>
+  <!-- 教会横幅：贴着页面最上方，图片路径在下方 SITE_CONFIG.bannerSrc -->
+  <div class="site-banner" data-logo="banner"></div>
   <!-- 往下滑动后出现的固定横栏 -->
   <div class="topbar" id="topbar" aria-hidden="true">
     <div class="topbar-inner">
@@ -92,8 +98,6 @@
 
   <main class="page" id="top">
     <header class="hero">
-      <!-- 教会横幅：图片路径在下方 SITE_CONFIG.bannerSrc -->
-      <div class="hero-banner" data-logo="banner"></div>
       <div class="eyebrow">A Season of Hope · Christmas</div>
       <h1>圣诞晚会</h1>
       <p class="subtitle">愿平安与盼望，照亮这个冬天</p>
@@ -106,34 +110,34 @@
     <section class="section" id="venue">
       <div class="section-head"><span class="icon">✧</span><h2>前往场地</h2></div>
       <p class="section-note">选择适合你的交通方式，期待与你相见。</p>
+      <div class="address-card">
+        <h3><span aria-hidden="true">⛪</span>教会地址</h3>
+        <p class="address-text">R. Cmte. Fontoura da Costa 38, 1750-053 Lisboa</p>
+        <div class="map-group">
+          <div class="map-grid">
+              <a class="map-link" href="https://maps.apple.com/?q=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa&address=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa" target="_blank" rel="noopener"><img class="map-icon" src="assets/applemap.png" alt="" aria-hidden="true">苹果地图</a>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa" target="_blank" rel="noopener"><img class="map-icon" src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
+              <a class="map-link" href="https://waze.com/ul?q=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa&navigate=yes" target="_blank" rel="noopener"><img class="map-icon" src="assets/wazemap.png" alt="" aria-hidden="true">Waze 地图</a>
+            </div>
+          <p class="hint">点击地图应用，查看教会位置或开始导航。</p>
+        </div>
+      </div>
       <div class="travel-grid">
         <div class="travel-block">
           <h3><span aria-hidden="true">🚇</span>地铁前往</h3>
-          <a class="station" href="https://www.google.com/maps/search/?api=1&query=Ameixoeira+Metro+Station+Lisbon" target="_blank" rel="noopener">
-            <span aria-hidden="true">📍</span><span>Ameixoeira<small>点击查看地铁站位置</small></span>
-          </a>
-          <p class="hint">下车后步行路线及出口信息，待确认晚会场地后补充。</p>
+          <p class="travel-text">乘坐地铁<b>黄线（Linha Amarela）</b>，在 <b>Ameixoeira</b> 站下车，出站后步行前往教会。</p>
+          <p class="travel-text">教会地址：<b>R. Cmte. Fontoura da Costa 38, 1750-053 Lisboa</b></p>
+          <p class="hint">步行路线可点击上方的地图按钮查看。</p>
         </div>
         <div class="travel-block">
-          <h3><span aria-hidden="true">🚗</span>开车前往</h3>
+          <h3><span aria-hidden="true">🚗</span>开车前往停车场</h3>
           <div class="map-group">
-            <h4 class="map-title">前往场地</h4>
-            <div class="map-grid">
-              <a class="map-link" data-dest="venue" data-map="apple" href="#venue"><span class="map-icon">🗺️</span>苹果地图</a>
-              <a class="map-link" data-dest="venue" data-map="google" href="#venue"><span class="map-icon">📍</span>Google 地图</a>
-              <a class="map-link" data-dest="venue" data-map="waze" href="#venue"><span class="map-icon">🚙</span>Waze 地图</a>
-            </div>
-            <p class="hint" id="hint-venue">请先在网站配置中填写晚会的完整地址，地图按钮就会自动启用。</p>
-          </div>
-          <div class="map-group">
-            <h4 class="map-title">前往场地附近停车场</h4>
             <p class="parking-note"><span aria-hidden="true">ⓘ</span><span>场地所在位置是单向道，如果不想要绕圈，建议停在停车场，步行至教会约5分钟。</span></p>
             <div class="map-grid">
-              <a class="map-link" data-dest="parking" data-map="apple" href="#venue"><span class="map-icon">🗺️</span>苹果地图</a>
-              <a class="map-link" data-dest="parking" data-map="google" href="#venue"><span class="map-icon">📍</span>Google 地图</a>
-              <a class="map-link" data-dest="parking" data-map="waze" href="#venue"><span class="map-icon">🚙</span>Waze 地图</a>
+              <a class="map-link" href="https://maps.apple/p/Lcc006Ri~IxibR" target="_blank" rel="noopener"><img class="map-icon" src="assets/applemap.png" alt="" aria-hidden="true">苹果地图</a>
+              <a class="map-link" href="https://maps.app.goo.gl/p8hJz26fZYbP8QyaA" target="_blank" rel="noopener"><img class="map-icon" src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
+              <a class="map-link" href="https://waze.com/ul/heyckx7qbq" target="_blank" rel="noopener"><img class="map-icon" src="assets/wazemap.png" alt="" aria-hidden="true">Waze 地图</a>
             </div>
-            <p class="hint" id="hint-parking">请先在网站配置中填写停车场的完整地址，地图按钮就会自动启用。</p>
           </div>
         </div>
       </div>
@@ -162,8 +166,6 @@
       bannerSrc: "assets/banner.png", // 首页顶部横幅（滑动前显示）
       logoSrc: "assets/logo.png",     // 圆形 Logo（滑动后显示在顶部横栏）
       logoAlt: "葡萄牙里斯本华人基督教会 IECP",
-      venueAddress: "", // 例如：Rua ... , Lisboa, Portugal
-      parkingAddress: "", // 场地附近停车场地址，例如：Parque de Estacionamento ..., Lisboa
       contactPhone: "", // 例如：+351 9xx xxx xxx
       contactEmail: "", // 可选：name@example.com
       program: ["待定","待定","待定","待定","待定","待定","待定","待定","待定","待定"]
@@ -247,35 +249,6 @@
       }
     }
 
-    const DESTINATIONS = {
-      venue:   { address: (SITE_CONFIG.venueAddress || '').trim(),   key: 'venueAddress',   label: '晚会' },
-      parking: { address: (SITE_CONFIG.parkingAddress || '').trim(), key: 'parkingAddress', label: '停车场' }
-    };
-    Object.entries(DESTINATIONS).forEach(([dest, info]) => {
-      const hint = document.getElementById('hint-' + dest);
-      if (info.address) hint.textContent = '选择地图应用，即可开始导航。';
-    });
-    document.querySelectorAll('[data-map]').forEach(link => {
-      const info = DESTINATIONS[link.dataset.dest];
-      const hint = document.getElementById('hint-' + link.dataset.dest);
-      if (!info.address) {
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          hint.textContent = `地图导航尚未启用：请在 index.html 的 SITE_CONFIG.${info.key} 填写${info.label}完整地址。`;
-          hint.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        });
-        return;
-      }
-      const encoded = encodeURIComponent(info.address);
-      const urls = {
-        apple: `https://maps.apple.com/?daddr=${encoded}`,
-        google: `https://www.google.com/maps/dir/?api=1&destination=${encoded}`,
-        waze: `https://waze.com/ul?q=${encoded}&navigate=yes`
-      };
-      link.href = urls[link.dataset.map];
-      link.target = '_blank';
-      link.rel = 'noopener';
-    });
   </script>
 </body>
 </html>
