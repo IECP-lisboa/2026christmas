@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2c45">
+  <meta name="description" content="葡萄牙里斯本华人基督教会 IECP：聚会时间、各地教会地址、联系方式与奉献账号。">
+  <title>关于我们｜葡萄牙里斯本华人基督教会 IECP</title>
+  <style>
+    :root{--ink:#574332;--muted:#806f5e;--red:#a84e40;--green:#71816c;--gold:#c28a3d;--paper:#fffaf1;--line:#ead7b8;--navy:#0f2c45}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;color:var(--ink);font-family:ui-serif,"Songti SC","Noto Serif SC",Georgia,serif;background:var(--navy);min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.07),transparent 60%);pointer-events:none;z-index:-1}
+    a{color:inherit}
+
+    /* 顶部横幅 */
+    .site-banner{width:min(100%,900px);aspect-ratio:1600/253;margin:0 auto}
+    .site-banner img{display:block;width:100%;height:100%;object-fit:contain}
+
+    /* 滚动后出现的横栏 */
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,250,241,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e6cda7;box-shadow:0 6px 20px #0003;transform:translateY(-110%);transition:transform .3s ease;visibility:hidden}
+    .topbar.show{transform:none;visibility:visible}
+    .topbar-inner{width:min(100% - 24px,780px);margin:0 auto;display:flex;align-items:center;gap:12px;padding:9px 0}
+    .topbar-logo{width:44px;height:44px;flex:none}
+    .topbar-logo img{width:100%;height:100%;object-fit:contain;display:block}
+    .topbar-title{flex:1;min-width:0;font:500 16px/1.3 ui-serif,"Songti SC","Noto Serif SC",serif;letter-spacing:.06em;color:#86513c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .topbar-btn{display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;text-decoration:none;font:500 14px system-ui,sans-serif;color:#fffaf1;background:var(--red);white-space:nowrap}
+
+    .page{width:min(100% - 32px,780px);margin:0 auto;padding:0 0 56px}
+    .hero{text-align:center;padding:clamp(20px,6vh,60px) 14px 18px}
+    .eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9b77a}
+    h1{font-size:clamp(30px,7vw,46px);font-weight:500;letter-spacing:.12em;margin:10px 0 8px;color:#fbf1df}
+    .subtitle{font-size:14px;letter-spacing:.08em;color:#c9d3dc;margin:0 auto 22px;line-height:1.7}
+    .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    .jump a{padding:8px 14px;border-radius:999px;border:1px solid #d9b77a88;color:#fbf1df;text-decoration:none;font:14px system-ui,sans-serif;background:rgba(255,255,255,.05)}
+    .jump a:hover{background:rgba(255,255,255,.12)}
+
+    .section{margin:24px auto 0;padding:clamp(20px,5vw,34px);border:1px solid #ead8bb;border-radius:25px;background:var(--paper);box-shadow:0 14px 40px #0005}
+    .section-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 18px}
+    .section-head .icon{font-size:20px;color:#a66d2e}
+    h2{font-size:23px;font-weight:500;letter-spacing:.08em;margin:0;color:#86513c}
+    .en{font:12px system-ui,sans-serif;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+
+    .info{display:grid;gap:10px;margin:0 0 20px}
+    .info-row{display:flex;align-items:flex-start;gap:10px;font:15px/1.6 system-ui,sans-serif}
+    .info-row .ic{flex:none;width:22px;text-align:center}
+    .info-row a{text-decoration:none;border-bottom:1px dashed #c99d67}
+    .label{color:var(--muted);margin-right:4px}
+
+    .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+    .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:12px;border:1px solid #e6cda7;background:#fffdf8;text-decoration:none;font:14px system-ui,sans-serif;color:var(--ink);cursor:pointer}
+    .btn:hover{background:#f8eedf}
+    .btn img{width:22px;height:22px;object-fit:contain;border-radius:5px}
+
+    .schedule{width:100%;border-collapse:collapse;border:1px solid #e7d5b9;border-radius:14px;overflow:hidden;background:#fffdf8}
+    .schedule th,.schedule td{padding:12px 15px;text-align:left;border-bottom:1px solid #eee2d0;font-size:15px}
+    .schedule tr:last-child th,.schedule tr:last-child td{border-bottom:0}
+    .schedule th{font-weight:500;color:#87583b;background:#f6eddd;width:38%;white-space:nowrap}
+    .schedule td{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
+    .branches{display:grid;gap:18px}
+    .branch{padding:18px;border:1px solid #e6cda7;border-radius:18px;background:#fbf4e8}
+    .branch h3{margin:0 0 12px;font-size:19px;font-weight:500;color:#86513c}
+    .branch .info{margin-bottom:12px}
+    .branch .schedule{margin-top:4px}
+    .branch .btn-row{margin:0}
+
+    .give{display:grid;gap:10px}
+    .give-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:13px 15px;border:1px solid #e6cda7;border-radius:14px;background:#fffdf8}
+    .give-row .k{font:600 12px system-ui,sans-serif;letter-spacing:.12em;color:#9a6b3d;display:block;margin-bottom:3px}
+    .give-row .v{font:500 16px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;word-break:break-all;color:var(--ink)}
+    .give-row .v.text{font-family:system-ui,sans-serif}
+    .copy{padding:7px 12px;font-size:13px}
+    .copy.done{background:var(--green);color:#fffaf1;border-color:var(--green)}
+
+    .backtop{display:block;text-align:center;margin:20px auto 0;font:13px system-ui,sans-serif;color:#d9b77a;text-decoration:none}
+    .footer{text-align:center;color:#9fb0c0;font:12px/1.8 system-ui,sans-serif;letter-spacing:.08em;padding:22px 8px 0}
+
+    @media(min-width:700px){.branches{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){
+      .page{width:min(100% - 22px,780px)}
+      .section{padding:20px 16px;border-radius:20px}
+      .topbar-inner{gap:8px}.topbar-logo{width:38px;height:38px}
+      .topbar-title{font-size:14px;letter-spacing:.02em}
+      .topbar-btn{padding:8px 10px;font-size:13px}
+      .schedule th,.schedule td{padding:11px 12px;font-size:14px}
+      .schedule th{width:42%}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="site-banner"><img src="assets/banner.png" alt="葡萄牙里斯本华人基督教会 Igreja Evangélica Chinesa de Portugal"></div>
+
+  <div class="topbar" id="topbar" aria-hidden="true">
+    <div class="topbar-inner">
+      <a class="topbar-logo" href="#top" aria-label="回到顶部" tabindex="-1"><img src="assets/logo.png" alt=""></a>
+      <div class="topbar-title">关于我们 · IECP</div>
+      <a class="topbar-btn" href="index.html" tabindex="-1">✦ 圣诞晚会</a>
+    </div>
+  </div>
+
+  <main class="page" id="top">
+    <header class="hero">
+      <div class="eyebrow">About Us · IECP</div>
+      <h1>关于我们</h1>
+      <p class="subtitle">葡萄牙里斯本华人基督教会<br>Igreja Evangélica Chinesa de Portugal</p>
+      <nav class="jump" aria-label="页面导航">
+        <a href="#lisboa">里斯本教会</a>
+        <a href="#branches">其他教会</a>
+        <a href="#contact">联系我们</a>
+        <a href="#give">奉献账号</a>
+      </nav>
+    </header>
+
+    <!-- 里斯本教会 -->
+    <section class="section" id="lisboa">
+      <div class="section-head"><span class="icon">✧</span><h2>里斯本教会</h2><span class="en">Lisboa</span></div>
+      <div class="info">
+        <div class="info-row"><span class="ic" aria-hidden="true">📍</span><span>Rua Ângela Pinto, 8A, Lisboa</span></div>
+        <div class="info-row"><span class="ic" aria-hidden="true">☎</span><span><span class="label">罗裕威牧师：</span><a href="tel:+351968310208">968 310 208</a></span></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="https://maps.apple.com/?q=Rua%20%C3%82ngela%20Pinto%208A%2C%20Lisboa" target="_blank" rel="noopener"><img src="assets/applemap.png" alt="" aria-hidden="true">苹果地图</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua%20%C3%82ngela%20Pinto%208A%2C%20Lisboa" target="_blank" rel="noopener"><img src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
+        <a class="btn" href="https://waze.com/ul?q=Rua%20%C3%82ngela%20Pinto%208A%2C%20Lisboa&navigate=yes" target="_blank" rel="noopener"><img src="assets/wazemap.png" alt="" aria-hidden="true">Waze 地图</a>
+      </div>
+      <table class="schedule">
+        <caption class="en" style="text-align:left;padding:0 0 8px">聚会时间 · Horário</caption>
+        <tbody>
+          <tr><th scope="row">主日崇拜</th><td>星期天 16:00</td></tr>
+          <tr><th scope="row">主日学</th><td>星期天 16:30</td></tr>
+          <tr><th scope="row">祷告会</th><td>星期三 21:30</td></tr>
+          <tr><th scope="row">弟兄团契</th><td>每月第三个星期日</td></tr>
+          <tr><th scope="row">姊妹团契</th><td>每月第三个星期五</td></tr>
+          <tr><th scope="row">青年团契</th><td>星期四 21:15</td></tr>
+          <tr><th scope="row">学生团契</th><td>星期六 16:00</td></tr>
+          <tr><th scope="row">查经班</th><td>星期五 10:30、21:30</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 其他教会 -->
+    <section class="section" id="branches">
+      <div class="section-head"><span class="icon">✧</span><h2>其他教会</h2><span class="en">Coimbra · Vila do Conde</span></div>
+      <div class="branches">
+        <div class="branch">
+          <h3>科英布拉 Coimbra 教会</h3>
+          <div class="info">
+            <div class="info-row"><span class="ic" aria-hidden="true">📍</span><span>R. João de Deus Ramos 146, Loja 237, Fonte da Cheira, 3030-328 Coimbra</span></div>
+            <div class="info-row"><span class="ic" aria-hidden="true">☎</span><span><span class="label">阮温良弟兄：</span><a href="tel:+351964114405">964 114 405</a></span></div>
+            <div class="info-row"><span class="ic" aria-hidden="true">⛪</span><span><span class="label">主日崇拜</span>星期天 15:45</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=R.%20Jo%C3%A3o%20de%20Deus%20Ramos%20146%2C%203030-328%20Coimbra" target="_blank" rel="noopener"><img src="assets/googlemap.png" alt="" aria-hidden="true">地图导航</a>
+          </div>
+        </div>
+        <div class="branch">
+          <h3>Vila do Conde 教会</h3>
+          <div class="info">
+            <div class="info-row"><span class="ic" aria-hidden="true">📍</span><span>Rua 5 Lote 5, 4485-204 Vila do Conde</span></div>
+            <div class="info-row"><span class="ic" aria-hidden="true">⛪</span><span><span class="label">主日崇拜</span>星期天 20:30</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua%205%20Lote%205%2C%204485-204%20Vila%20do%20Conde" target="_blank" rel="noopener"><img src="assets/googlemap.png" alt="" aria-hidden="true">地图导航</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section class="section" id="contact">
+      <div class="section-head"><span class="icon">✧</span><h2>里斯本教会联系</h2><span class="en">Contact</span></div>
+      <div class="info">
+        <div class="info-row"><span class="ic" aria-hidden="true">🌐</span><span><span class="label">网站：</span><a href="https://www.iecp.pt" target="_blank" rel="noopener">www.iecp.pt</a></span></div>
+        <div class="info-row"><span class="ic" aria-hidden="true">✉</span><span><span class="label">Email：</span><a href="mailto:info@iecp.pt">info@iecp.pt</a></span></div>
+        <div class="info-row"><span class="ic" aria-hidden="true">▶</span><span><span class="label">YouTube 频道：</span>iecp lisboa</span></div>
+      </div>
+      <div class="btn-row" id="social-links">
+        <a class="btn" href="https://www.iecp.pt" target="_blank" rel="noopener">🌐 教会网址</a>
+        <a class="btn" data-link="youtube" href="https://www.youtube.com/results?search_query=iecp+lisboa" target="_blank" rel="noopener">▶ YouTube</a>
+        <a class="btn" data-link="instagram" href="#" target="_blank" rel="noopener">◎ Instagram</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua%20%C3%82ngela%20Pinto%208A%2C%20Lisboa" target="_blank" rel="noopener"><img src="assets/googlemap.png" alt="" aria-hidden="true">谷歌地图</a>
+      </div>
+    </section>
+
+    <!-- 奉献账号 -->
+    <section class="section" id="give">
+      <div class="section-head"><span class="icon">✧</span><h2>奉献账号</h2><span class="en">Ofertas</span></div>
+      <div class="give">
+        <div class="give-row">
+          <div><span class="k">NIB</span><span class="v">0033 0000 4531 4432 9920 5</span></div>
+          <button class="btn copy" type="button" data-copy="003300004531443299205">复制</button>
+        </div>
+        <div class="give-row">
+          <div><span class="k">IBAN</span><span class="v">PT50 0033 0000 4531 4432 9920 5</span></div>
+          <button class="btn copy" type="button" data-copy="PT50003300004531443299205">复制</button>
+        </div>
+        <div class="give-row">
+          <div><span class="k">账号名称</span><span class="v text">Igreja Evangelica Chinesa</span></div>
+          <button class="btn copy" type="button" data-copy="Igreja Evangelica Chinesa">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <a class="backtop" href="index.html">← 返回圣诞晚会</a>
+    <a class="backtop" href="#top" style="margin-top:10px">↑ 回到顶部</a>
+    <footer class="footer">IGREJA EVANGÉLICA CHINESA DE PORTUGAL · IECP</footer>
+  </main>
+
+  <script>
+    // ===== 社交链接：知道准确网址后替换这里 =====
+    const LINKS = {
+      youtube: "",   // 例如 https://www.youtube.com/@xxxx ；留空则搜索 "iecp lisboa"
+      instagram: ""  // 例如 https://www.instagram.com/xxxx ；留空则隐藏 Instagram 按钮
+    };
+    document.querySelectorAll('[data-link]').forEach(a => {
+      const url = LINKS[a.dataset.link];
+      if (url) a.href = url;
+      else if (a.dataset.link === 'instagram') a.remove();
+    });
+
+    // 复制按钮
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (e) {
+          const t = document.createElement('textarea');
+          t.value = text; document.body.append(t); t.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          t.remove();
+        }
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('done');
+        setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('done'); }, 1800);
+      });
+    });
+
+    // 滚动后显示横栏
+    const topbar = document.getElementById('topbar');
+    const hero = document.querySelector('.jump');
+    const setTopbar = v => {
+      topbar.classList.toggle('show', v);
+      topbar.setAttribute('aria-hidden', String(!v));
+      topbar.querySelectorAll('a').forEach(a => a.tabIndex = v ? 0 : -1);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => setTopbar(!e.isIntersecting && e.boundingClientRect.top < 0)).observe(hero);
+    } else {
+      addEventListener('scroll', () => setTopbar(hero.getBoundingClientRect().bottom < 0), { passive: true });
+    }
+  </script>
+</body>
+</html>
