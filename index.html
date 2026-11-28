@@ -137,26 +137,25 @@
               <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa" target="_blank" rel="noopener"><img class="map-icon" src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
               <a class="map-link" href="https://waze.com/ul?q=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa&navigate=yes" target="_blank" rel="noopener"><img class="map-icon" src="assets/wazemap.png" alt="" aria-hidden="true">Waze 地图</a>
             </div>
-          <p class="hint">点击地图应用，查看教会位置或开始导航。</p>
+            <p class="parking-note"><span aria-hidden="true">ⓘ</span><span>场地所在位置是单向道，如果不想要绕圈，建议停在停车场，步行至教会约5分钟。</span></p>
         </div>
       </div>
       <div class="travel-grid">
         <div class="travel-block">
-          <h3><span aria-hidden="true">🚇</span>地铁前往</h3>
-          <p class="travel-text">乘坐地铁<b>黄线（Linha Amarela）</b>，在 <b>Ameixoeira</b> 站下车，出站后步行前往教会。</p>
-          <p class="travel-text">教会地址：<b>R. Cmte. Fontoura da Costa 38, 1750-053 Lisboa</b></p>
-          <p class="hint">步行路线可点击上方的地图按钮查看。</p>
-        </div>
-        <div class="travel-block">
           <h3><span aria-hidden="true">🚗</span>开车前往停车场</h3>
           <div class="map-group">
-            <p class="parking-note"><span aria-hidden="true">ⓘ</span><span>场地所在位置是单向道，如果不想要绕圈，建议停在停车场，步行至教会约5分钟。</span></p>
             <div class="map-grid">
               <a class="map-link" href="https://maps.apple/p/Lcc006Ri~IxibR" target="_blank" rel="noopener"><img class="map-icon" src="assets/applemap.png" alt="" aria-hidden="true">苹果地图</a>
               <a class="map-link" href="https://maps.app.goo.gl/p8hJz26fZYbP8QyaA" target="_blank" rel="noopener"><img class="map-icon" src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
               <a class="map-link" href="https://waze.com/ul/heyckx7qbq" target="_blank" rel="noopener"><img class="map-icon" src="assets/wazemap.png" alt="" aria-hidden="true">Waze 地图</a>
             </div>
           </div>
+        </div>
+        <div class="travel-block">
+          <h3><span aria-hidden="true">🚇</span>地铁前往</h3>
+          <p class="travel-text">乘坐地铁<b>黄线（Linha Amarela）</b>，在 <b>Ameixoeira</b> 站下车，出站后步行前往教会。</p>
+          <p class="travel-text">教会地址：<b>R. Cmte. Fontoura da Costa 38, 1750-053 Lisboa</b></p>
+          <p class="hint">步行路线可点击上方的地图按钮查看。</p>
         </div>
       </div>
     </section>
@@ -178,8 +177,6 @@
       bannerSrc: "assets/banner.png", // 首页顶部横幅（滑动前显示）
       logoSrc: "assets/logo.png",     // 圆形 Logo（滑动后显示在顶部横栏）
       logoAlt: "葡萄牙里斯本华人基督教会 IECP",
-      contactPhone: "", // 例如：+351 9xx xxx xxx
-      contactEmail: "", // 可选：name@example.com
       program: [
         // [节目（诗歌）, 人员]  —— 只写一项（如 ["抽奖"]）时，会横跨两栏居中显示
         ["《圣诞之歌》",                     "诗班"],
@@ -274,22 +271,6 @@
     });
 
     const contact = document.getElementById('contact-text');
-    if (contact && (SITE_CONFIG.contactPhone || SITE_CONFIG.contactEmail)) {
-      contact.replaceChildren();
-      if (SITE_CONFIG.contactPhone) {
-        const phone = document.createElement('a');
-        phone.href = 'tel:' + SITE_CONFIG.contactPhone.replace(/[^+\d]/g, '');
-        phone.textContent = SITE_CONFIG.contactPhone;
-        contact.append(phone);
-      }
-      if (SITE_CONFIG.contactPhone && SITE_CONFIG.contactEmail) contact.append(' · ');
-      if (SITE_CONFIG.contactEmail) {
-        const email = document.createElement('a');
-        email.href = 'mailto:' + SITE_CONFIG.contactEmail;
-        email.textContent = SITE_CONFIG.contactEmail;
-        contact.append(email);
-      }
-    }
 
   </script>
 </body>
