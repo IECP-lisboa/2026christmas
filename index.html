@@ -57,6 +57,9 @@
     .map-link{display:flex;min-height:92px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 6px;border:1px solid #e6cda7;border-radius:15px;background:#fffaf2;text-decoration:none;text-align:center;font:14px system-ui,sans-serif;transition:background .2s,transform .2s}
     .map-link:hover{background:#f8eedf;transform:translateY(-2px)}
     .map-icon{width:34px;height:34px;object-fit:contain;border-radius:8px}
+    .contact-card{padding:0 2px 20px;margin:0 0 20px;border-bottom:1px solid var(--line)}
+    .contact-card h3{margin-bottom:8px}
+    .contact{margin:0}
     .address-card{padding:16px 18px;margin:0 0 24px;border-radius:16px;background:#f6eddd;border:1px solid #e6cda7}
     .address-text{font:500 16px/1.6 system-ui,sans-serif;margin:-4px 0 14px;user-select:all}
     .travel-text{font:14px/1.75 system-ui,sans-serif;margin:0 0 8px}
@@ -72,7 +75,13 @@
     th,td{padding:13px 15px;text-align:left;border-bottom:1px solid #eee2d0;font-size:14px}
     th{font-weight:500;color:#87583b;background:#f3eadb}
     tr:last-child td{border-bottom:0}
-    td:first-child{width:30%;color:#9a6b3d;font-variant-numeric:tabular-nums}
+    td:first-child{width:56px;color:#9a6b3d;font-variant-numeric:tabular-nums}
+    .prog-type{display:inline-block;font:500 12px/1.4 system-ui,sans-serif;color:#7d5a3a;background:#f3eadb;border-radius:6px;padding:2px 7px;margin:0 8px 4px 0}
+    .prog-song{display:inline;font-size:15px;color:var(--ink)}
+    .prog-people{width:30%;color:#806f5e;font:13px/1.5 system-ui,sans-serif}
+    td{vertical-align:top}
+    th{white-space:nowrap}
+    @media(max-width:560px){.prog-song{display:block}.prog-type{margin-bottom:5px}th,td{padding:12px 10px}td:first-child{width:44px}}
     .footer{text-align:center;color:#8a7865;font:12px/1.8 system-ui,sans-serif;letter-spacing:.08em;padding:26px 8px 0}
     .backtop{display:block;text-align:center;margin:20px auto 0;font:13px system-ui,sans-serif;color:#866443;text-decoration:none}
     @media(min-width:650px){.travel-grid{grid-template-columns:1fr 1fr;gap:26px}.travel-block{border-bottom:0;border-right:1px solid var(--line);padding:0 24px 0 0}.travel-block:last-child{border-right:0;padding:0 0 0 4px}}
@@ -110,6 +119,10 @@
     <section class="section" id="venue">
       <div class="section-head"><span class="icon">✧</span><h2>前往场地</h2></div>
       <p class="section-note">选择适合你的交通方式，期待与你相见。</p>
+      <div class="contact-card">
+        <h3><span aria-hidden="true">☎</span>联系方式</h3>
+        <p class="contact"><span aria-hidden="true">✉</span><span id="contact-text">联系方式待补充</span></p>
+      </div>
       <div class="address-card">
         <h3><span aria-hidden="true">⛪</span>教会地址</h3>
         <p class="address-text">R. Cmte. Fontoura da Costa 38, 1750-053 Lisboa</p>
@@ -141,10 +154,6 @@
           </div>
         </div>
       </div>
-      <div class="travel-block" style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)">
-        <h3><span aria-hidden="true">☎</span>联系方式</h3>
-        <p class="contact"><span aria-hidden="true">✉</span><span id="contact-text">联系方式待补充</span></p>
-      </div>
     </section>
 
     <section class="section" id="program">
@@ -152,7 +161,7 @@
       <p class="section-note">让我们一起期待当晚的每一个精彩时刻。</p>
       <div class="program-wrap">
         <table>
-          <thead><tr><th scope="col">序号 / 时间</th><th scope="col">节目内容</th></tr></thead>
+          <thead><tr><th scope="col">序号</th><th scope="col">节目（诗歌）</th><th scope="col">人员</th></tr></thead>
           <tbody id="program-rows"></tbody>
         </table>
       </div>
@@ -168,7 +177,25 @@
       logoAlt: "葡萄牙里斯本华人基督教会 IECP",
       contactPhone: "", // 例如：+351 9xx xxx xxx
       contactEmail: "", // 可选：name@example.com
-      program: ["待定","待定","待定","待定","待定","待定","待定","待定","待定","待定"]
+      program: [
+        // [类型, 诗歌/节目名称, 人员]  —— 诗歌名称留空就只显示类型
+        ["献诗",       "《圣诞之歌》",                     "诗班"],
+        ["诗歌敬拜",   "《普世欢腾歌》+《一同齐声宣扬》",  "敬拜团"],
+        ["默剧+舞蹈",  "《耶和华是我牧者》",               "小班"],
+        ["献诗",       "《合而为一》",                     "弟兄团契"],
+        ["少女舞蹈",   "《That's Who I Praise》",          "大班"],
+        ["抽奖 1",     "",                                 "丁昊夫妇"],
+        ["舞蹈",       "《好喜欢与你在一起》",             "姐妹团契"],
+        ["魔术",       "",                                 "Zack"],
+        ["舞台剧",     "",                                 "青年团契"],
+        ["献诗",       "《平安》",                         "主持人 + 梅梅"],
+        ["证道",       "",                                 "罗牧师"],
+        ["回应诗歌",   "",                                 "敬拜团"],
+        ["音乐演奏",   "《祢是我的平安》",                 "学生团契"],
+        ["舞蹈",       "《Revolution》",                   "青年团契-男生"],
+        ["抽奖 2",     "",                                 "丁昊夫妇"],
+        ["闭幕",       "《一同齐声宣扬》",                 "敬拜团"]
+      ]
     };
 
     // ===== Logo：图片存在就显示，找不到就显示预留框 =====
@@ -221,13 +248,25 @@
     }
 
     const rows = document.getElementById('program-rows');
-    SITE_CONFIG.program.slice(0, 10).forEach((item, index) => {
+    SITE_CONFIG.program.forEach(([type, song, people], index) => {
       const tr = document.createElement('tr');
       const number = document.createElement('td');
       const content = document.createElement('td');
+      const who = document.createElement('td');
       number.textContent = String(index + 1).padStart(2, '0');
-      content.textContent = item || '待定';
-      tr.append(number, content);
+      const t = document.createElement('span');
+      t.className = 'prog-type';
+      t.textContent = type || '待定';
+      content.append(t);
+      if (song) {
+        const sg = document.createElement('span');
+        sg.className = 'prog-song';
+        sg.textContent = song;
+        content.append(sg);
+      }
+      who.className = 'prog-people';
+      who.textContent = people || '';
+      tr.append(number, content, who);
       rows.appendChild(tr);
     });
 
