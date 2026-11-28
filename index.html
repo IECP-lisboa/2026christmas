@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6eee2">
+  <meta name="theme-color" content="#0f2c45">
   <meta name="description" content="圣诞晚会邀请：活动地点、交通方式与晚会节目单。">
   <title>圣诞晚会｜Christmas Celebration</title>
   <style>
@@ -28,21 +28,21 @@
     .topbar-btn.secondary{background:#71816c}
     .topbar-btn.active{box-shadow:inset 0 -3px 0 #fffaf1aa}
     @media(max-width:420px){.topbar-logo{width:38px;height:38px}.topbar-btn{padding:8px 10px;font-size:13px}}
-    body{margin:0;color:var(--ink);font-family:ui-serif,"Songti SC","Noto Serif SC",Georgia,serif;background:#e8e2d9 url('assets/christmas-watercolor.png') center top/100% auto no-repeat fixed;min-height:100vh}
-    body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,250,241,.12),rgba(255,250,241,.42) 48%,rgba(255,250,241,.2));pointer-events:none;z-index:-1}
+    body{margin:0;color:var(--ink);font-family:ui-serif,"Songti SC","Noto Serif SC",Georgia,serif;background:#0f2c45;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.07),transparent 60%);pointer-events:none;z-index:-1}
     a{color:inherit}
     .page{width:min(100% - 32px,780px);margin:0 auto;padding:clamp(34px,8vh,86px) 0 56px}
-    .hero{text-align:center;padding:clamp(90px,22vh,230px) 14px 28px}
-    .eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8b745a}
-    h1{font-size:clamp(32px,8vw,54px);font-weight:500;letter-spacing:.12em;margin:10px 0 8px;color:#86513c;text-shadow:0 2px 18px #fff8}
-    .subtitle{font-size:14px;letter-spacing:.12em;color:#766653;margin:0 auto 30px}
+    .hero{text-align:center;padding:clamp(20px,7vh,70px) 14px 28px}
+    .eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9b77a}
+    h1{font-size:clamp(32px,8vw,54px);font-weight:500;letter-spacing:.12em;margin:10px 0 8px;color:#fbf1df;text-shadow:0 2px 18px #0006}
+    .subtitle{font-size:14px;letter-spacing:.12em;color:#c9d3dc;margin:0 auto 30px}
     .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:0 auto}
     .action{display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:14px 12px;border:1px solid #d5ad70;border-radius:17px;background:rgba(255,250,241,.88);box-shadow:0 7px 22px #59432a18;text-decoration:none;font-size:clamp(15px,3.8vw,19px);transition:transform .2s,box-shadow .2s}
     .action:hover{transform:translateY(-2px);box-shadow:0 10px 26px #59432a24}
     .action.primary{color:#fffaf1;background:#a84e40;border-color:#a84e40}
     .action.secondary{color:#fffaf1;background:#71816c;border-color:#71816c}
     .symbol{font-family:system-ui,sans-serif;font-size:20px}
-    .section{margin:28px auto 0;padding:clamp(20px,5vw,34px);border:1px solid #ead8bb;border-radius:25px;background:rgba(255,250,241,.91);box-shadow:0 12px 35px #49351e14;backdrop-filter:blur(8px)}
+    .section{margin:28px auto 0;padding:clamp(20px,5vw,34px);border:1px solid #ead8bb;border-radius:25px;background:#fffaf1;box-shadow:0 14px 40px #0005;backdrop-filter:blur(8px)}
     .section-head{display:flex;align-items:center;gap:12px;margin:0 0 23px}
     .section-head .icon{font-size:22px;color:#a66d2e}
     h2{font-size:23px;font-weight:500;letter-spacing:.08em;margin:0}
@@ -82,10 +82,10 @@
     td{vertical-align:top}
     th{white-space:nowrap}
     @media(max-width:560px){th,td{padding:12px 10px}td:first-child{width:44px}}
-    .footer{text-align:center;color:#8a7865;font:12px/1.8 system-ui,sans-serif;letter-spacing:.08em;padding:26px 8px 0}
-    .backtop{display:block;text-align:center;margin:20px auto 0;font:13px system-ui,sans-serif;color:#866443;text-decoration:none}
+    .footer{text-align:center;color:#9fb0c0;font:12px/1.8 system-ui,sans-serif;letter-spacing:.08em;padding:26px 8px 0}
+    .backtop{display:block;text-align:center;margin:20px auto 0;font:13px system-ui,sans-serif;color:#d9b77a;text-decoration:none}
     @media(min-width:650px){.travel-grid{grid-template-columns:1fr 1fr;gap:26px}.travel-block{border-bottom:0;border-right:1px solid var(--line);padding:0 24px 0 0}.travel-block:last-child{border-right:0;padding:0 0 0 4px}}
-    @media(max-width:420px){.page{width:min(100% - 22px,780px);padding-top:18px}.hero{padding-top:clamp(80px,18vh,150px)}.actions{gap:9px}.action{min-height:62px;border-radius:14px}.section{padding:20px 16px;border-radius:20px}.map-grid{gap:7px}.map-link{font-size:12px;min-height:86px}}
+    @media(max-width:420px){.page{width:min(100% - 22px,780px);padding-top:18px}.hero{padding-top:clamp(16px,5vh,40px)}.actions{gap:9px}.action{min-height:62px;border-radius:14px}.section{padding:20px 16px;border-radius:20px}.map-grid{gap:7px}.map-link{font-size:12px;min-height:86px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
@@ -108,8 +108,8 @@
   <main class="page" id="top">
     <header class="hero">
       <div class="eyebrow">A Season of Hope · Christmas</div>
-      <h1>圣诞晚会</h1>
-      <p class="subtitle">“在至高之处荣耀归与　神，在地上平安归与他所喜悦的人（有古卷作“喜悦归与人”）。” 路加福音2:14</p>
+      <h1>2026圣诞晚会</h1>
+      <p class="subtitle">在至高之处荣耀归与　神，在地上平安归与他所喜悦的人（有古卷作“喜悦归与人”）。 路加福音2：14</p>
       <nav class="actions" aria-label="网站主菜单">
         <a class="action primary" href="#venue"><span class="symbol">⌖</span>前往场地</a>
         <a class="action secondary" href="#program"><span class="symbol">♫</span>查看晚会节目单</a>
@@ -118,7 +118,7 @@
 
     <section class="section" id="venue">
       <div class="section-head"><span class="icon">✧</span><h2>前往场地</h2></div>
-      <p class="section-note">如有需要请联系石弟兄。</p>
+      <p class="section-note">如有任何交通问题请联系石弟兄</p>
       <div class="contact-card">
         <h3><span aria-hidden="true">☎</span>联系方式</h3>
         <p class="contact"><span aria-hidden="true">✉</span><span id="contact-text">联系方式待补充</span></p>
@@ -158,10 +158,10 @@
 
     <section class="section" id="program">
       <div class="section-head"><span class="icon">✧</span><h2>晚会节目单</h2></div>
-      <p class="section-note"></p>
+      <p class="section-note">让我们一起期待当晚的每一个精彩时刻。</p>
       <div class="program-wrap">
         <table>
-          <thead><tr><th scope="col">#</th><th scope="col">节目（诗歌）</th><th scope="col">人员</th></tr></thead>
+          <thead><tr><th scope="col">序号</th><th scope="col">节目（诗歌）</th><th scope="col">人员</th></tr></thead>
           <tbody id="program-rows"></tbody>
         </table>
       </div>
@@ -192,7 +192,7 @@
         ["证道",                             "牧师"],
         ["《祢是我的平安》",                 "学生团契"],
         ["《Revolution》",                   "青年舞蹈"],
-        ["抽奖"],
+        ["抽奖 2"],
         ["《一同齐声宣扬》",                 "闭幕式"]
       ]
     };
