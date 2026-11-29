@@ -14,8 +14,8 @@
   <meta property="og:title" content="2026圣诞节">
   <meta property="og:description" content="12月24日 21:00 · 在地上平安归与他所喜悦的人 · 葡萄牙里斯本华人基督教会">
   <meta property="og:image" content="https://你的网址/assets/2026christmasPoster.png">
-  <meta property="og:image:width" content="600">
-  <meta property="og:image:height" content="600">
+  <meta property="og:image:width" content="1587">
+  <meta property="og:image:height" content="2245">
   <meta property="og:url" content="https://你的网址/">
   <meta name="twitter:card" content="summary_large_image">
   <meta itemprop="name" content="2026圣诞节">
@@ -54,7 +54,11 @@
     .hero{text-align:center;padding:clamp(20px,7vh,70px) 14px 28px}
     .eyebrow{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9b77a}
     h1{font-size:clamp(32px,8vw,54px);font-weight:500;letter-spacing:.12em;margin:10px 0 8px;color:#fbf1df;text-shadow:0 2px 18px #0006}
-    .subtitle{font-size:14px;letter-spacing:.12em;color:#c9d3dc;margin:0 auto 30px}
+    .subtitle{font-size:14px;letter-spacing:.12em;color:#c9d3dc;margin:0 auto 20px}
+    .event-time{display:inline-flex;align-items:center;gap:14px;margin:0 auto 26px;padding:11px 22px;border:1px solid #d9b77a99;border-radius:999px;background:rgba(255,255,255,.06);color:#fbf1df;font:500 17px/1.4 system-ui,sans-serif;letter-spacing:.06em}
+    .event-time .et-hour{color:#f1cf8f}
+    .et-sep{width:1px;height:18px;background:#d9b77a88}
+    @media(max-width:420px){.event-time{font-size:15px;gap:10px;padding:10px 16px}}
     .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:0 auto}
     .action{display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;padding:14px 12px;border:1px solid #d5ad70;border-radius:17px;background:rgba(255,250,241,.88);box-shadow:0 7px 22px #59432a18;text-decoration:none;font-size:clamp(15px,3.8vw,19px);transition:transform .2s,box-shadow .2s}
     .action:hover{transform:translateY(-2px);box-shadow:0 10px 26px #59432a24}
@@ -95,7 +99,7 @@
     th{font-weight:500;color:#87583b;background:#f3eadb}
     tr:last-child td{border-bottom:0}
     td:first-child{width:56px;color:#9a6b3d;font-variant-numeric:tabular-nums}
-    .prog-title{font-size:15px;white-space:pre-line;background:#c99d67;color:#fff;!important}
+    .prog-title{font-size:15px;white-space:pre-line;background:#1c3d5a;color:#fbf1df;border-bottom-color:#2d4d69!important}
     .prog-center{text-align:center!important;font-size:15px;letter-spacing:.3em;color:#a84e40;background:#fbf3e6}
     .prog-people{width:30%;color:#806f5e;font:13px/1.5 system-ui,sans-serif}
     td{vertical-align:top}
@@ -110,7 +114,7 @@
 </head>
 <body>
   <!-- 微信分享缩略图：微信会抓取页面里第一张图片，这张图不会显示在网页上 -->
-  <div style="display:none"><img src="assets/2026christmasPoster.png" alt="2026圣诞节" width="600" height="600"></div>
+  <div style="display:none"><img src="assets/2026christmasPoster.png" alt="2026圣诞节" width="1587" height="2245" loading="lazy"></div>
   <!-- 教会横幅：贴着页面最上方，图片路径在下方 SITE_CONFIG.bannerSrc -->
   <div class="site-banner" data-logo="banner"></div>
   <!-- 往下滑动后出现的固定横栏 -->
@@ -133,6 +137,7 @@
       <div class="eyebrow">A Season of Hope · Christmas</div>
       <h1>2026圣诞晚会</h1>
       <p class="subtitle">在至高之处荣耀归与　神，在地上平安归与他所喜悦的人。 路加福音2：14</p>
+      <p class="event-time"><span class="et-date">12月24日 · 星期四</span><span class="et-sep" aria-hidden="true"></span><span class="et-hour">晚上 9:00 开始</span></p>
       <nav class="actions" aria-label="网站主菜单">
         <a class="action primary" href="#venue"><span class="symbol">⌖</span>前往场地</a>
         <a class="action secondary" href="#program"><span class="symbol">♫</span>查看晚会节目单</a>
