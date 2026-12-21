@@ -463,30 +463,30 @@
       else if (a.dataset.link === 'instagram') a.remove();
     });
   </script>
-  <!-- 微信里点 Google 地图：尝试让微信用 Safari 打开 Google 地图（测试版） -->
-  <div id="gm-fallback" style="display:none;position:fixed;left:16px;right:16px;bottom:24px;z-index:9999;background:#fff;color:#333;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);padding:14px 16px;font-size:16px;line-height:1.6;text-align:center">
-    没有跳到 Safari？<br>
-    <a id="gm-web" href="#" style="color:#1a73e8;font-weight:bold">点这里打开网页版地图</a>
-    <span id="gm-close" style="display:block;margin-top:6px;color:#999;font-size:14px">关闭</span>
+  <!-- 微信里点 Google 地图：微信不允许网页打开其他 App，所以提示用 Safari 打开 -->
+  <div id="wx-guide" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;color:#fff;text-align:center;font-size:20px;line-height:1.8">
+    <div style="position:absolute;top:4px;right:18px;font-size:52px">↗</div>
+    <div style="margin-top:100px;padding:0 24px">
+      想用 Google 地图导航？<br>
+      请点右上角 <b>「···」</b><br>
+      选择 <b>「在 Safari 中打开」</b><br>
+      再点一次 Google 地图即可
+    </div>
+    <a id="wx-web" href="#" style="display:inline-block;margin-top:36px;padding:10px 22px;background:#fff;color:#1a73e8;border-radius:24px;font-size:17px;font-weight:bold;text-decoration:none">直接看网页版地图</a><br>
+    <span id="wx-close" style="display:inline-block;margin-top:22px;font-size:16px;color:#ccc;text-decoration:underline">关闭</span>
   </div>
   <script>
   (function () {
-    var ua = navigator.userAgent;
-    if (!/MicroMessenger/i.test(ua)) return; // 只在微信里生效
-    var isIOS = /iPhone|iPad|iPod/i.test(ua);
-    var box = document.getElementById('gm-fallback');
-    var web = document.getElementById('gm-web');
-    document.getElementById('gm-close').onclick = function () { box.style.display = 'none'; };
+    if (!/MicroMessenger/i.test(navigator.userAgent)) return; // 只在微信里生效
+    var g = document.getElementById('wx-guide');
+    var web = document.getElementById('wx-web');
+    document.getElementById('wx-close').onclick = function () { g.style.display = 'none'; };
     document.querySelectorAll('a[data-map]').forEach(function (a) {
       a.addEventListener('click', function (e) {
-        var gmUrl = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' +
-                    encodeURIComponent(a.dataset.map);
-        web.href = gmUrl;
-        if (!isIOS) return; // 安卓先保持原样
         e.preventDefault();
-        box.style.display = 'block';
-        // iOS 17 起支持：用 Safari 打开这个网址
-        window.location.href = gmUrl.replace(/^https:/, 'x-safari-https:');
+        web.href = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' +
+                   encodeURIComponent(a.dataset.map);
+        g.style.display = 'block';
       });
     });
   })();
