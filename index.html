@@ -463,29 +463,26 @@
       else if (a.dataset.link === 'instagram') a.remove();
     });
   </script>
-  <!-- 微信里点 Google 地图：微信不允许网页打开其他 App，所以提示用 Safari 打开 -->
-  <div id="wx-guide" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;color:#fff;text-align:center;font-size:20px;line-height:1.8">
+  <!-- 微信里点 Google 地图：微信不允许网页打开其他 App，所以提示用默认浏览器打开 -->
+  <div id="wx-guide" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;color:#fff;text-align:center;font-size:20px;line-height:1.8;overflow-y:auto">
     <div style="position:absolute;top:4px;right:18px;font-size:52px">↗</div>
-    <div style="margin-top:100px;padding:0 24px">
+    <div style="margin-top:90px;padding:0 20px">
       想用 Google 地图导航？<br>
-      请点右上角 <b>「···」</b><br>
-      选择 <b>「在 Safari 中打开」</b><br>
-      再点一次 Google 地图即可
+      ① 请点右上角 <b>「···」</b><br>
+      ② 选择 <b>「用默认浏览器打开」</b>
     </div>
-    <a id="wx-web" href="#" style="display:inline-block;margin-top:36px;padding:10px 22px;background:#fff;color:#1a73e8;border-radius:24px;font-size:17px;font-weight:bold;text-decoration:none">直接看网页版地图</a><br>
-    <span id="wx-close" style="display:inline-block;margin-top:22px;font-size:16px;color:#ccc;text-decoration:underline">关闭</span>
+    <img src="assets/wechat-browser.jpg" alt="微信菜单中「用默认浏览器打开」的位置" style="display:block;width:calc(100% - 32px);max-width:520px;margin:18px auto 0;border-radius:12px">
+    <div style="margin-top:14px;padding:0 20px">③ 再点一次 Google 地图即可</div>
+    <span id="wx-close" style="display:inline-block;margin:26px 0 30px;padding:8px 26px;border:1px solid #fff;border-radius:22px;font-size:16px">关闭</span>
   </div>
   <script>
   (function () {
     if (!/MicroMessenger/i.test(navigator.userAgent)) return; // 只在微信里生效
     var g = document.getElementById('wx-guide');
-    var web = document.getElementById('wx-web');
     document.getElementById('wx-close').onclick = function () { g.style.display = 'none'; };
     document.querySelectorAll('a[data-map]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
-        web.href = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' +
-                   encodeURIComponent(a.dataset.map);
         g.style.display = 'block';
       });
     });
