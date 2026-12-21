@@ -211,7 +211,7 @@
         <div class="map-group">
           <div class="map-grid">
               <a class="map-link" href="https://maps.apple.com/?q=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa&address=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa" target="_blank" rel="noopener"><img class="map-icon" src="assets/applemap.png" alt="" aria-hidden="true">苹果地图</a>
-              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa" target="_blank" rel="noopener"><img class="map-icon" src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
+              <a class="map-link" data-map="R. Cmte. Fontoura da Costa 38, 1750-053 Lisboa" href="https://www.google.com/maps/search/?api=1&query=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa" target="_blank" rel="noopener"><img class="map-icon" src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
               <a class="map-link" href="https://waze.com/ul?q=R.%20Cmte.%20Fontoura%20da%20Costa%2038%2C%201750-053%20Lisboa&navigate=yes" target="_blank" rel="noopener"><img class="map-icon" src="assets/wazemap.png" alt="" aria-hidden="true">Waze 地图</a>
             </div>
         </div>
@@ -222,7 +222,7 @@
           <div class="map-group">
             <div class="map-grid">
               <a class="map-link" href="https://maps.apple/p/.C41BCek2qA5.~" target="_blank" rel="noopener"><img class="map-icon" src="assets/applemap.png" alt="" aria-hidden="true">苹果地图</a>
-              <a class="map-link" href="https://maps.app.goo.gl/p8hJz26fZYbP8QyaA" target="_blank" rel="noopener"><img class="map-icon" src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
+              <a class="map-link" data-map="38.77768,-9.16404" href="https://maps.app.goo.gl/p8hJz26fZYbP8QyaA" target="_blank" rel="noopener"><img class="map-icon" src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
               <a class="map-link" href="https://waze.com/ul/heyckx7qbq" target="_blank" rel="noopener"><img class="map-icon" src="assets/wazemap.png" alt="" aria-hidden="true">Waze 地图</a>
             </div>
           </div>
@@ -252,7 +252,7 @@
       </div>
       <div class="btn-row">
         <a class="btn" href="https://maps.apple.com/?q=Rua%20%C3%82ngela%20Pinto%208A%2C%20Lisboa" target="_blank" rel="noopener"><img src="assets/applemap.png" alt="" aria-hidden="true">苹果地图</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rua%20%C3%82ngela%20Pinto%208A%2C%20Lisboa" target="_blank" rel="noopener"><img src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
+        <a class="btn" data-map="Rua Ângela Pinto 8A, Lisboa" href="https://www.google.com/maps/search/?api=1&query=Rua%20%C3%82ngela%20Pinto%208A%2C%20Lisboa" target="_blank" rel="noopener"><img src="assets/googlemap.png" alt="" aria-hidden="true">Google 地图</a>
         <a class="btn" href="https://waze.com/ul?q=Rua%20%C3%82ngela%20Pinto%208A%2C%20Lisboa&navigate=yes" target="_blank" rel="noopener"><img src="assets/wazemap.png" alt="" aria-hidden="true">Waze 地图</a>
       </div>
       <table class="schedule">
@@ -462,6 +462,32 @@
       if (url) a.href = url;
       else if (a.dataset.link === 'instagram') a.remove();
     });
+  </script>
+  <!-- 微信里点 Google 地图：直接唤起 Google 地图 App；没装 App 则 2.5 秒后打开网页版 -->
+  <script>
+  (function () {
+    var ua = navigator.userAgent;
+    if (!/MicroMessenger/i.test(ua)) return; // 只在微信里生效
+    var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    document.querySelectorAll('a[data-map]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var dest = encodeURIComponent(a.dataset.map);
+        var appUrl = isIOS
+          ? 'comgooglemaps://?daddr=' + dest + '&directionsmode=driving'
+          : 'intent://maps.google.com/maps?daddr=' + dest +
+            '#Intent;scheme=https;package=com.google.android.apps.maps;end';
+        var webUrl = a.href;
+        var start = Date.now();
+        window.location.href = appUrl;
+        setTimeout(function () {
+          if (!document.hidden && Date.now() - start < 3500) {
+            window.location.href = webUrl;
+          }
+        }, 2500);
+      });
+    });
+  })();
   </script>
 </body>
 </html>
