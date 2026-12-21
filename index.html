@@ -6,7 +6,7 @@
   <!-- 安卓 Chrome：让网页文字跟随手机系统字体大小 -->
   <meta name="text-scale" content="scale">
   <meta name="theme-color" content="#0f2c45">
-  <title>【演示】2026圣诞节 倒计时</title>
+  <title>2026圣诞节</title>
   <meta name="description" content="12月24日 21:00 · R. Cmte. Fontoura da Costa 38, Lisboa · 葡萄牙里斯本华人基督教会 2026圣诞晚会">
 
   <!-- ===== 分享预览（微信 / WhatsApp / Facebook 等）=====
@@ -118,10 +118,9 @@
     .cd-num{display:block;font:600 1.875rem/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#f1cf8f}
     .cd-unit{display:block;margin-top:4px;font:0.75rem/1.3 system-ui,sans-serif;letter-spacing:.15em;color:#c9d3dc}
     .cd-live span{display:inline-block;white-space:nowrap}
-    .cd-live{font:500 clamp(1.375rem,6vw,1.875rem)/1.4 ui-serif,"Songti SC","Noto Serif SC",serif;letter-spacing:.12em;color:#f1cf8f;margin:0 0 12px}
-    .cd-again{border:1px solid #d9b77a99;border-radius:999px;background:rgba(255,255,255,.08);color:#fbf1df;padding:8px 18px;font:0.875rem system-ui,sans-serif;cursor:pointer}
+    .cd-live{font:500 clamp(1.375rem,6vw,1.875rem)/1.4 ui-serif,"Songti SC","Noto Serif SC",serif;letter-spacing:.12em;color:#f1cf8f;margin:0}
     @media(max-width:420px){.cd-grid{gap:7px}.cd-box{min-width:3.6rem;padding:8px 6px 6px}.cd-num{font-size:1.5rem}}
-    #fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+    #fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1} /* 礼花在所有文字和方框后面 */
     /* ===== 关于我们（从 about.html 复制）===== */
     .about-copy .section-head{align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 18px}
     .about-copy .section-head .icon{font-size:1.25rem}
@@ -189,7 +188,6 @@
         </div>
         <div id="cd-live" hidden>
           <p class="cd-live"><span>🎄 晚会开始啦！</span><span>圣诞快乐！🎄</span></p>
-          <button class="cd-again" id="cd-again" type="button">✨ 再放一次礼花</button>
         </div>
       </div>
       <nav class="actions" aria-label="网站主菜单">
@@ -382,7 +380,7 @@
 
 
     // ===== 倒计时：晚会开始时间（里斯本时间 12月24日 21:00）=====
-    const PARTY_START = new Date('2026-12-21T14:34:00+00:00'); // 演示版：里斯本时间 12月21日 14:34 开始
+    const PARTY_START = new Date('2026-12-24T21:00:00+00:00');
     const $ = id => document.getElementById(id);
     const pad = n => String(n).padStart(2, '0');
     let cdTimer = null;
@@ -403,7 +401,6 @@
     }
     cdTimer = setInterval(tick, 1000);
     tick();
-    $('cd-again').addEventListener('click', launchFireworks);
 
     // ===== 礼花 =====
     function launchFireworks() {
