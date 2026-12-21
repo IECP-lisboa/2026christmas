@@ -463,12 +463,20 @@
       else if (a.dataset.link === 'instagram') a.remove();
     });
   </script>
-  <!-- 微信里点 Google 地图：直接唤起 Google 地图 App；没装 App 则 2.5 秒后打开网页版 -->
+  <!-- 微信里点 Google 地图：直接唤起 Google 地图 App（测试版：不自动跳网页） -->
+  <div id="gm-fallback" style="display:none;position:fixed;left:16px;right:16px;bottom:24px;z-index:9999;background:#fff;color:#333;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);padding:14px 16px;font-size:16px;line-height:1.6;text-align:center">
+    没有打开 Google 地图？<br>
+    <a id="gm-web" href="#" style="color:#1a73e8;font-weight:bold">点这里打开网页版地图</a>
+    <span id="gm-close" style="display:block;margin-top:6px;color:#999;font-size:14px">关闭</span>
+  </div>
   <script>
   (function () {
     var ua = navigator.userAgent;
     if (!/MicroMessenger/i.test(ua)) return; // 只在微信里生效
     var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var box = document.getElementById('gm-fallback');
+    var web = document.getElementById('gm-web');
+    document.getElementById('gm-close').onclick = function () { box.style.display = 'none'; };
     document.querySelectorAll('a[data-map]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
@@ -477,14 +485,9 @@
           ? 'comgooglemaps://?daddr=' + dest + '&directionsmode=driving'
           : 'intent://maps.google.com/maps?daddr=' + dest +
             '#Intent;scheme=https;package=com.google.android.apps.maps;end';
-        var webUrl = a.href;
-        var start = Date.now();
+        web.href = a.href;
+        box.style.display = 'block';
         window.location.href = appUrl;
-        setTimeout(function () {
-          if (!document.hidden && Date.now() - start < 3500) {
-            window.location.href = webUrl;
-          }
-        }, 2500);
       });
     });
   })();
