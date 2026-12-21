@@ -463,9 +463,9 @@
       else if (a.dataset.link === 'instagram') a.remove();
     });
   </script>
-  <!-- 微信里点 Google 地图：直接唤起 Google 地图 App（测试版：不自动跳网页） -->
+  <!-- 微信里点 Google 地图：尝试让微信用 Safari 打开 Google 地图（测试版） -->
   <div id="gm-fallback" style="display:none;position:fixed;left:16px;right:16px;bottom:24px;z-index:9999;background:#fff;color:#333;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);padding:14px 16px;font-size:16px;line-height:1.6;text-align:center">
-    没有打开 Google 地图？<br>
+    没有跳到 Safari？<br>
     <a id="gm-web" href="#" style="color:#1a73e8;font-weight:bold">点这里打开网页版地图</a>
     <span id="gm-close" style="display:block;margin-top:6px;color:#999;font-size:14px">关闭</span>
   </div>
@@ -479,15 +479,14 @@
     document.getElementById('gm-close').onclick = function () { box.style.display = 'none'; };
     document.querySelectorAll('a[data-map]').forEach(function (a) {
       a.addEventListener('click', function (e) {
+        var gmUrl = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' +
+                    encodeURIComponent(a.dataset.map);
+        web.href = gmUrl;
+        if (!isIOS) return; // 安卓先保持原样
         e.preventDefault();
-        var dest = encodeURIComponent(a.dataset.map);
-        var appUrl = isIOS
-          ? 'comgooglemaps://?daddr=' + dest + '&directionsmode=driving'
-          : 'intent://maps.google.com/maps?daddr=' + dest +
-            '#Intent;scheme=https;package=com.google.android.apps.maps;end';
-        web.href = a.href;
         box.style.display = 'block';
-        window.location.href = appUrl;
+        // iOS 17 起支持：用 Safari 打开这个网址
+        window.location.href = gmUrl.replace(/^https:/, 'x-safari-https:');
       });
     });
   })();
